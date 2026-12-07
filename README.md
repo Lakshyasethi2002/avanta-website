@@ -16,7 +16,7 @@ All links and file paths are relative, so the site works both at that address an
 3. Tick Enforce HTTPS once it becomes available.
 
 ## Before launch
-- Replace `[PHONE]`, `[EMAIL]`, `[WORKING HOURS]` in index.html, about.html, contact.html, 404.html.
+- Contact details (phone, email) are set in index.html, about.html, contact.html, 404.html and `CONTACT_EMAIL` in js/main.js.
 - Contact form: GitHub Pages has no server. To log leads in Google Sheets follow `google-sheets/SETUP.md` and paste the web app URL into `SHEETS_ENDPOINT` in `js/main.js`. (`FORM_ENDPOINT` and `CONTACT_EMAIL` are alternatives/fallbacks.)
 - Canon, Brother, Ricoh, Crucial, D-Link and APC show as text names. Add their official SVG logos when available.
 - Once the domain is final, add canonical and sitemap links, and an `og:image` for link previews.

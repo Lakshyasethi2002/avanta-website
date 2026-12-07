@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 /* ---- CONFIG: set your real details here ---- */
-var CONTACT_EMAIL = "info@avanta.example"; // replace with your real email
+var CONTACT_EMAIL = "Info@avantaglobal.ae"; // fallback if the form endpoint is not set
 var SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwiYmHHCkHGvPTbDSqNlgFrGLg8boGjTlcjXTCWg3HZcfynNokjmb0DUOlpKbwmKaik/exec"; // paste your Google Apps Script web app URL here (see google-sheets/SETUP.md)
 var FORM_ENDPOINT = ""; // optional alternative: Formspree or similar URL, e.g. https://formspree.io/f/xxxx
 /* ------------------------------------------- */
