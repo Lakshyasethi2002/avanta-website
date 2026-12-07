@@ -2,7 +2,7 @@
 "use strict";
 /* ---- CONFIG: set your real details here ---- */
 var CONTACT_EMAIL = "info@avanta.example"; // replace with your real email
-var SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwiYmHHCkHGvPTbDSqNlgFrGLg8boGjTlcjXTCWg3HZcfynNokjmb0DUOlpKbwmKaik/exec"; // paste your Google Apps Script web app URL here (see google-sheets/SETUP.md)
+var SHEETS_ENDPOINT = ""; // paste your Google Apps Script web app URL here (see google-sheets/SETUP.md)
 var FORM_ENDPOINT = ""; // optional alternative: Formspree or similar URL, e.g. https://formspree.io/f/xxxx
 /* ------------------------------------------- */
 document.documentElement.classList.remove("no-js");
@@ -26,7 +26,7 @@ if(f){ var note=f.querySelector(".note");
   var d={name:f.name.value.trim(),company:f.company.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),message:f.message.value.trim()};
   function done(){ note.className="note ok"; note.textContent="Thank you. We have your request and will reply with stock, pricing and delivery."; f.reset(); }
   function fallback(){ var body="Name: "+d.name+"\nCompany: "+d.company+"\nEmail: "+d.email+"\nPhone: "+d.phone+"\n\nProducts needed:\n"+d.message;
-   window.location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("Quote request from "+d.name)+"&body="+encodeURIComponent(body);
+   window.location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("Enquiry from "+d.name)+"&body="+encodeURIComponent(body);
    note.className="note ok"; note.textContent="Your email app should open with the request ready to send."; }
   if(SHEETS_ENDPOINT){ note.className="note"; note.textContent="Sending..."; var sb=f.querySelector("button[type=submit]"); sb.disabled=true;
    var p=new URLSearchParams(); ["name","company","email","phone","message"].forEach(function(k){ p.append(k,d[k]); }); p.append("page",location.href);
