@@ -2,7 +2,8 @@
 "use strict";
 /* ---- CONFIG: set your real details here ---- */
 var CONTACT_EMAIL = "info@avanta.example"; // replace with your real email
-var FORM_ENDPOINT = ""; // optional: Formspree or similar URL, e.g. https://formspree.io/f/xxxx
+var SHEETS_ENDPOINT = ""; // paste your Google Apps Script web app URL here (see google-sheets/SETUP.md)
+var FORM_ENDPOINT = ""; // optional alternative: Formspree or similar URL, e.g. https://formspree.io/f/xxxx
 /* ------------------------------------------- */
 document.documentElement.classList.remove("no-js");
 var btn=document.querySelector(".burger"), dr=document.querySelector(".drawer");
@@ -27,7 +28,10 @@ if(f){ var note=f.querySelector(".note");
   function fallback(){ var body="Name: "+d.name+"\nCompany: "+d.company+"\nEmail: "+d.email+"\nPhone: "+d.phone+"\n\nProducts needed:\n"+d.message;
    window.location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("Quote request from "+d.name)+"&body="+encodeURIComponent(body);
    note.className="note ok"; note.textContent="Your email app should open with the request ready to send."; }
-  if(FORM_ENDPOINT){ note.className="note"; note.textContent="Sending...";
+  if(SHEETS_ENDPOINT){ note.className="note"; note.textContent="Sending..."; var sb=f.querySelector("button[type=submit]"); sb.disabled=true;
+   var p=new URLSearchParams(); ["name","company","email","phone","message"].forEach(function(k){ p.append(k,d[k]); }); p.append("page",location.href);
+   fetch(SHEETS_ENDPOINT,{method:"POST",mode:"no-cors",body:p}).then(done).catch(function(){ note.className="note err"; note.textContent="Could not send. Please email us directly."; }).then(function(){ sb.disabled=false; });
+  } else if(FORM_ENDPOINT){ note.className="note"; note.textContent="Sending...";
    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){ if(r.ok) done(); else throw 0; }).catch(function(){ note.className="note err"; note.textContent="Could not send. Please email us directly."; });
   } else fallback();
  }); }

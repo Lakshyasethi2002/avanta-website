@@ -17,7 +17,7 @@ All links and file paths are relative, so the site works both at that address an
 
 ## Before launch
 - Replace `[PHONE]`, `[EMAIL]`, `[WORKING HOURS]` in index.html, about.html, contact.html, 404.html.
-- Contact form: GitHub Pages has no server. In `js/main.js` set `FORM_ENDPOINT` to a Formspree (or similar) URL so submissions are emailed to you. Also set `CONTACT_EMAIL`, which is the fallback.
+- Contact form: GitHub Pages has no server. To log leads in Google Sheets follow `google-sheets/SETUP.md` and paste the web app URL into `SHEETS_ENDPOINT` in `js/main.js`. (`FORM_ENDPOINT` and `CONTACT_EMAIL` are alternatives/fallbacks.)
 - Canon, Brother, Ricoh, Crucial, D-Link and APC show as text names. Add their official SVG logos when available.
 - Once the domain is final, add canonical and sitemap links, and an `og:image` for link previews.
 
