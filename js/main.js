@@ -17,6 +17,10 @@ document.querySelectorAll(".mq").forEach(function(m){ var c=m.innerHTML; m.inser
 /* reveal on scroll */
 var rv=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{rootMargin:"0px 0px -8% 0px",threshold:.08}); rv.forEach(function(el){ io.observe(el); }); } else { rv.forEach(function(el){ el.classList.add("in"); }); }
+/* count-up numbers */
+document.querySelectorAll("[data-count]").forEach(function(el){ var to=+el.getAttribute("data-count"), suf=el.getAttribute("data-suffix")||"", done=false;
+ function run(){ if(done) return; done=true; if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent=to+suf; return; } var t0=null; function st(ts){ if(t0===null) t0=ts; var p=Math.min(1,(ts-t0)/1400), e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e)+suf; if(p<1) requestAnimationFrame(st); } requestAnimationFrame(st); }
+ if("IntersectionObserver" in window){ var o=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ run(); o.disconnect(); } },{threshold:.6}); o.observe(el); } else run(); });
 /* contact form */
 var f=document.getElementById("quote-form");
 if(f){ var note=f.querySelector(".note");
